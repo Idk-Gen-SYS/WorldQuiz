@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ГеоКвиз — Флаги, Столицы и История</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">🌍</span>
+        <h1>ГеоКвиз</h1>
+      </div>
+      <div class="header-actions">
+        <div id="score-box" class="pill hidden">Счёт: <span id="score">0</span></div>
+        <button id="exit-game-btn" class="btn-mini hidden" onclick="goHome()">В меню</button>
+      </div>
+    </header>
+
+    <!-- Главное меню -->
+    <main id="menu-screen" class="card">
+      <p class="subtitle">Тренировка перед реваншем с другом</p>
+      <h2>Выбери режим</h2>
+      <div class="btn-group">
+        <button class="btn primary" onclick="openContinents()">🏳️ Флаги по континентам</button>
+        <button class="btn primary" onclick="startGame('capitals')">🏛️ Угадай столицу</button>
+        <button class="btn primary" onclick="startGame('tricky')">⚠️ Острова и регионы</button>
+        <button class="btn primary" onclick="startGame('history')">⏳ Исторические флаги</button>
+      </div>
+    </main>
+
+    <!-- Выбор континента -->
+    <main id="continent-screen" class="card hidden">
+      <p class="subtitle">Фильтр по регионам</p>
+      <h2>Выбери континент</h2>
+      <div class="btn-group">
+        <button class="btn secondary" onclick="startGame('flags', 'all')">Весь мир</button>
+        <button class="btn secondary" onclick="startGame('flags', 'Европа')">Европа</button>
+        <button class="btn secondary" onclick="startGame('flags', 'Азия')">Азия</button>
+        <button class="btn secondary" onclick="startGame('flags', 'Америка')">Америка</button>
+        <button class="btn secondary" onclick="startGame('flags', 'Африка')">Африка</button>
+        <button class="btn secondary" onclick="startGame('flags', 'Океания')">Океания</button>
+        <button class="btn ghost" onclick="goHome()">← Назад в меню</button>
+      </div>
+    </main>
+
+    <!-- Экран игры -->
+    <main id="game-screen" class="card hidden">
+      <div class="game-meta">
+        <span class="progress">Вопрос <strong id="q-num">1</strong> из <strong id="q-total">15</strong></span>
+      </div>
+
+      <div id="question-area">
+        <div class="flag-frame">
+          <img id="flag-img" src="" alt="Флаг" class="hidden">
+          <p id="img-error" class="img-error hidden">Не удалось загрузить изображение этого флага.</p>
+        </div>
+        <h2 id="question-text"></h2>
+      </div>
+
+      <div id="options" class="options-grid"></div>
+
+      <div id="feedback" class="feedback hidden">
+        <p id="feedback-text"></p>
+        <button id="next-btn" class="btn primary" onclick="nextQuestion()">Дальше →</button>
+      </div>
+    </main>
+
+    <!-- Итоги -->
+    <main id="result-screen" class="card hidden">
+      <p class="subtitle">Раунд завершён</p>
+      <h2>Отличная работа!</h2>
+      <p class="result-score">Твой результат: <strong id="final-score">0</strong> из <strong id="final-total">0</strong></p>
+      <div class="btn-group">
+        <button class="btn primary" onclick="goHome()">В главное меню</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
